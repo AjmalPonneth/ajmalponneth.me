@@ -1,0 +1,26 @@
+---
+import { siteConfig } from '../config';
+---
+
+<footer class="site-footer">
+	<p>&copy; {new Date().getFullYear()} {siteConfig.author.name}</p>
+	<a href="/rss.xml">RSS</a>
+</footer>
+
+<style>
+	.site-footer {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-block: 1.75rem 2.25rem;
+		margin-top: auto;
+		border-top: 1px solid var(--border);
+		color: var(--muted);
+		font-size: 0.85rem;
+	}
+
+	p {
+		margin: 0;
+	}
+</style>

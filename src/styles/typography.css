@@ -1,0 +1,124 @@
+.prose {
+	font-size: 1.03rem;
+	line-height: 1.78;
+}
+
+.prose > :first-child {
+	margin-top: 0;
+}
+
+.prose > :last-child {
+	margin-bottom: 0;
+}
+
+.prose h2,
+.prose h3,
+.prose h4 {
+	margin-block: 2.6em 0.75em;
+	line-height: 1.25;
+	letter-spacing: -0.025em;
+}
+
+.prose h2 {
+	font-size: 1.65rem;
+}
+
+.prose h3 {
+	font-size: 1.3rem;
+}
+
+.prose h4 {
+	font-size: 1.08rem;
+}
+
+.prose p,
+.prose ul,
+.prose ol,
+.prose blockquote,
+.prose pre,
+.prose table,
+.prose figure {
+	margin-block: 1.35rem;
+}
+
+.prose ul,
+.prose ol {
+	padding-left: 1.4rem;
+}
+
+.prose li {
+	padding-left: 0.25rem;
+}
+
+.prose li + li {
+	margin-top: 0.4rem;
+}
+
+.prose blockquote {
+	padding-left: 1.15rem;
+	margin-inline: 0;
+	border-left: 2px solid var(--border-strong);
+	color: var(--muted);
+}
+
+.prose blockquote p {
+	margin: 0;
+}
+
+.prose img {
+	display: block;
+	max-width: 100%;
+	height: auto;
+	margin-block: 2rem;
+	border: 1px solid var(--border);
+}
+
+.prose table {
+	display: block;
+	width: 100%;
+	border-collapse: collapse;
+	overflow-x: auto;
+	font-size: 0.92rem;
+}
+
+.prose th,
+.prose td {
+	padding: 0.65rem 0.8rem;
+	border-bottom: 1px solid var(--border);
+	text-align: left;
+}
+
+.prose th {
+	font-weight: 650;
+}
+
+.prose :not(pre) > code {
+	padding: 0.13em 0.35em;
+	border: 1px solid var(--border);
+	border-radius: 3px;
+	background: var(--surface);
+	font-size: 0.87em;
+}
+
+.prose pre {
+	padding: 1rem 1.1rem;
+	border: 1px solid var(--border);
+	border-radius: 4px;
+	overflow-x: auto;
+	font-size: 0.88rem;
+	line-height: 1.6;
+}
+
+.prose pre code {
+	font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+}
+
+.prose hr {
+	margin-block: 3rem;
+	border: 0;
+	border-top: 1px solid var(--border);
+}
+
+.prose strong {
+	font-weight: 680;
+}

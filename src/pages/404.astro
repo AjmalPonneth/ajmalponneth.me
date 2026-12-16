@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="Page not found — ajmalponneth.me" description="The requested page could not be found.">
+	<section class="not-found" aria-labelledby="page-title">
+		<p class="code">404</p>
+		<h1 id="page-title">This page isn't here.</h1>
+		<p>It may have moved, or the address might be wrong.</p>
+		<a href="/">Return home</a>
+	</section>
+</BaseLayout>
+
+<style>
+	.not-found {
+		padding-block: clamp(5rem, 15vw, 9rem);
+	}
+
+	.code {
+		margin: 0 0 0.75rem;
+		color: var(--muted);
+		font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+		font-size: 0.85rem;
+	}
+
+	h1 {
+		margin: 0;
+		font-size: clamp(2.25rem, 7vw, 3.5rem);
+		letter-spacing: -0.045em;
+	}
+
+	.not-found > p:not(.code) {
+		margin: 1rem 0 1.75rem;
+		color: var(--muted);
+	}
+</style>

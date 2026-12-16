@@ -1,43 +1,54 @@
-# Astro Starter Kit: Minimal
+# ajmalponneth.me
+
+A lightweight personal engineering journal built with Astro, TypeScript, vanilla CSS, and Markdown content collections. The site is fully static and ships no client-side JavaScript.
+
+## Development
+
+Install dependencies:
 
 ```sh
-npm create astro@latest -- --template minimal
+npm install
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Start Astro's background development server:
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-/
-├── public/
-├── src/
-│   └── pages/
-│       └── index.astro
-└── package.json
+```sh
+npm run astro -- dev --background
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+Manage it with `npm run astro -- dev status`, `npm run astro -- dev logs`, and `npm run astro -- dev stop`.
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+## Build
 
-Any static assets, like images, can be placed in the `public/` directory.
+Create the production site in `dist/`:
 
-## 🧞 Commands
+```sh
+npm run build
+```
 
-All commands are run from the root of the project, from a terminal:
+The output is static HTML, CSS, XML, and assets and can be deployed to any static host.
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## Configuration
 
-## 👀 Want to learn more?
+Profile details, social links, canonical URLs, site metadata, Open Graph metadata, and the RSS feed are managed centrally in `src/config.ts`.
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+## Publishing a blog post
+
+1. Add a Markdown file to `src/content/blog/`. Its filename becomes the URL slug.
+2. Include all required frontmatter:
+
+   ```yaml
+   ---
+   title: "Post title"
+   description: "A concise summary."
+   publishedAt: 2026-12-16
+   updatedAt: 2026-12-18 # optional
+   tags:
+     - engineering
+   draft: false
+   ---
+   ```
+
+3. Write the article below the frontmatter and run `npm run build`.
+
+Draft posts are available during local development but excluded from production pages and the RSS feed. Published posts are sorted newest first. Astro provides syntax highlighting for fenced code blocks; add a language after the opening fence, such as `ts`, `sh`, or `python`.

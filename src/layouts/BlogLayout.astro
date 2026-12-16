@@ -1,0 +1,115 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import '../styles/typography.css';
+
+interface Props {
+	title: string;
+	description: string;
+	publishedAt: Date;
+	updatedAt?: Date;
+	tags: string[];
+	body: string;
+}
+
+const { title, description, publishedAt, updatedAt, tags, body } = Astro.props;
+const dateFormatter = new Intl.DateTimeFormat('en', {
+	year: 'numeric',
+	month: 'long',
+	day: 'numeric',
+});
+
+const plainText = body
+	.replace(/```[\s\S]*?```/g, ' ')
+	.replace(/<[^>]*>/g, ' ')
+	.replace(/[#>*_`\[\]()!-]/g, ' ');
+const wordCount = plainText.trim().split(/\s+/).filter(Boolean).length;
+const readingMinutes = Math.max(1, Math.ceil(wordCount / 220));
+---
+
+<BaseLayout title={`${title} — ajmalponneth.me`} {description} type="article">
+	<article>
+		<a class="back-link" href="/blog/">Back to all writing</a>
+		<header class="article-header">
+			<h1>{title}</h1>
+			<p class="article-description">{description}</p>
+			<div class="article-meta">
+				<span>
+					Published <time datetime={publishedAt.toISOString()}>{dateFormatter.format(publishedAt)}</time>
+				</span>
+				{updatedAt && (
+					<span>
+						Updated <time datetime={updatedAt.toISOString()}>{dateFormatter.format(updatedAt)}</time>
+					</span>
+				)}
+				<span>{readingMinutes} min read</span>
+			</div>
+			{tags.length > 0 && (
+				<ul class="tags" aria-label="Article tags">
+					{tags.map((tag) => <li>{tag}</li>)}
+				</ul>
+			)}
+		</header>
+		<div class="prose">
+			<slot />
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	article {
+		padding-block: clamp(2.75rem, 8vw, 5rem) 4rem;
+	}
+
+	.back-link {
+		display: inline-block;
+		margin-bottom: 2.75rem;
+		color: var(--muted);
+		font-size: 0.88rem;
+	}
+
+	.article-header {
+		padding-bottom: 2rem;
+		margin-bottom: 3rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	h1 {
+		max-width: 40rem;
+		margin: 0;
+		font-size: clamp(2.15rem, 7vw, 3.6rem);
+		line-height: 1.08;
+		letter-spacing: -0.045em;
+	}
+
+	.article-description {
+		max-width: 38rem;
+		margin: 1.25rem 0 0;
+		color: var(--muted);
+		font-size: 1.08rem;
+		line-height: 1.65;
+	}
+
+	.article-meta {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.5rem 1.15rem;
+		margin-top: 1.4rem;
+		color: var(--muted);
+		font-size: 0.82rem;
+	}
+
+	.tags {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.45rem 0.85rem;
+		padding: 0;
+		margin: 1.1rem 0 0;
+		color: var(--muted);
+		font-size: 0.78rem;
+		list-style: none;
+	}
+
+	.tags li::before {
+		content: '#';
+	}
+</style>

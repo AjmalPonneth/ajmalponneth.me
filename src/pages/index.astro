@@ -1,16 +1,90 @@
 ---
+import { getCollection } from 'astro:content';
+
+import PostList from '../components/PostList.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config';
+
+const posts = (await getCollection('blog', ({ data }) =>
+	import.meta.env.PROD ? !data.draft : true,
+))
+	.sort((a, b) => b.data.publishedAt.getTime() - a.data.publishedAt.getTime())
+	.slice(0, 5);
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+	<section class="introduction" aria-labelledby="intro-heading">
+		<h1 id="intro-heading">Hey, I'm Ajmal.</h1>
+		<p>
+			I'm Ajmal, a backend engineer who enjoys solving problems, including the ones I
+			probably created myself. I like Linux, open source, databases, and questioning
+			things that apparently work just fine.
+		</p>
+
+		<ul class="social-links" aria-label="Find Ajmal elsewhere">
+			<li><a href={siteConfig.social.github}>GitHub</a></li>
+			<li><a href={siteConfig.social.linkedin}>LinkedIn</a></li>
+			<li><a href={siteConfig.social.reddit}>Reddit</a></li>
+			<li><a href={`mailto:${siteConfig.social.email}`}>Email</a></li>
+		</ul>
+	</section>
+
+	<section class="recent-writing" aria-labelledby="recent-heading">
+		<div class="section-heading">
+			<h2 id="recent-heading">Recent writing</h2>
+			<a href="/blog/">View all</a>
+		</div>
+		<PostList posts={posts} emptyMessage="No published notes yet. Check back soon." />
+	</section>
+</BaseLayout>
+
+<style>
+	.introduction {
+		padding-block: clamp(3.5rem, 10vw, 6.75rem) clamp(4.5rem, 12vw, 7.5rem);
+	}
+
+	.introduction h1 {
+		margin: 0 0 1.75rem;
+		font-size: clamp(2rem, 6vw, 3rem);
+		letter-spacing: -0.04em;
+	}
+
+	.introduction p {
+		max-width: 39rem;
+		margin: 0 0 1.1rem;
+		font-size: clamp(1.08rem, 2vw, 1.2rem);
+		line-height: 1.75;
+	}
+
+	.social-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.65rem 1.25rem;
+		padding: 0;
+		margin: 2rem 0 0;
+		list-style: none;
+	}
+
+	.section-heading {
+		display: flex;
+		align-items: baseline;
+		justify-content: space-between;
+		gap: 1rem;
+		padding-bottom: 0.8rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.section-heading h2 {
+		margin: 0;
+		font-size: 1rem;
+		letter-spacing: 0.01em;
+	}
+
+	.section-heading a {
+		font-size: 0.9rem;
+	}
+
+	.recent-writing {
+		padding-bottom: 3rem;
+	}
+</style>

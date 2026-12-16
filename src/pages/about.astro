@@ -1,0 +1,80 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { siteConfig } from '../config';
+---
+
+<BaseLayout
+	title="About — ajmalponneth.me"
+	description="About Ajmal, a backend engineer focused on Python, APIs, databases, and distributed systems."
+>
+	<article class="about" aria-labelledby="page-title">
+		<header>
+			<p class="eyebrow">About</p>
+			<h1 id="page-title">A little about me.</h1>
+		</header>
+
+		<div class="about-copy">
+			<p>
+				I'm a backend engineer with around five years of experience building scalable
+				applications, designing APIs, and working with distributed systems.
+			</p>
+			<p>
+				My work primarily revolves around the Python ecosystem, relational databases,
+				and API design. I've worked on migrating monolithic applications to
+				microservices, building third-party integrations, and developing event-driven
+				systems.
+			</p>
+			<p>
+				I'm particularly interested in open source, database internals, system
+				architecture, infrastructure, and Linux. I enjoy understanding how things work
+				beneath the abstractions, simplifying complex systems, and building reliable,
+				maintainable software.
+			</p>
+			<p>
+				Occasionally, that involves spending hours questioning something that was
+				working perfectly fine.
+			</p>
+			<p>
+				You can find me on <a href={siteConfig.social.github}>GitHub</a>, <a
+					href={siteConfig.social.linkedin}>LinkedIn</a
+				>, and <a href={siteConfig.social.reddit}>Reddit</a>, or reach me by <a
+					href={`mailto:${siteConfig.social.email}`}>email</a
+				>.
+			</p>
+		</div>
+	</article>
+</BaseLayout>
+
+<style>
+	.about {
+		padding-block: clamp(3.5rem, 10vw, 6.5rem) 5rem;
+	}
+
+	.eyebrow {
+		margin: 0 0 0.65rem;
+		color: var(--muted);
+		font-size: 0.78rem;
+		font-weight: 650;
+		letter-spacing: 0.11em;
+		text-transform: uppercase;
+	}
+
+	h1 {
+		max-width: 36rem;
+		margin: 0;
+		font-size: clamp(2.35rem, 7vw, 3.65rem);
+		line-height: 1.1;
+		letter-spacing: -0.045em;
+	}
+
+	.about-copy {
+		max-width: 38rem;
+		margin-top: clamp(3rem, 8vw, 5rem);
+		font-size: 1.08rem;
+		line-height: 1.8;
+	}
+
+	.about-copy p {
+		margin: 0 0 1.25rem;
+	}
+</style>

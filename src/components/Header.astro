@@ -1,0 +1,188 @@
+---
+import { siteConfig } from '../config';
+
+const pathname = Astro.url.pathname;
+const navigation = [
+	{ href: '/', label: 'Home' },
+	{ href: '/blog/', label: 'Blog' },
+	{ href: '/about/', label: 'About' },
+];
+
+const isActive = (href: string) =>
+	href === '/' ? pathname === href : pathname.startsWith(href);
+---
+
+<header class="site-header">
+	<a class="site-name" href="/" aria-label={`${siteConfig.author.name}, home`}>
+		{siteConfig.name}
+	</a>
+	<div class="header-actions">
+		<nav aria-label="Primary navigation">
+			<ul>
+				{
+					navigation.map((item) => (
+						<li>
+							<a href={item.href} aria-current={isActive(item.href) ? 'page' : undefined}>
+								{item.label}
+							</a>
+						</li>
+					))
+				}
+			</ul>
+		</nav>
+		<button class="theme-toggle" type="button" data-theme-toggle hidden>
+			<svg class="theme-icon icon-moon" viewBox="0 0 24 24" aria-hidden="true">
+				<path d="M20.2 15.2A8.5 8.5 0 0 1 8.8 3.8 8.5 8.5 0 1 0 20.2 15.2Z"></path>
+			</svg>
+			<svg class="theme-icon icon-sun" viewBox="0 0 24 24" aria-hidden="true">
+				<circle cx="12" cy="12" r="3.5"></circle>
+				<path d="M12 2v2M12 20v2M4.93 4.93l1.42 1.42M17.65 17.65l1.42 1.42M2 12h2M20 12h2M4.93 19.07l1.42-1.42M17.65 6.35l1.42-1.42"></path>
+			</svg>
+		</button>
+	</div>
+</header>
+
+<style>
+	.site-header {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 1.5rem;
+		padding-block: 1.4rem;
+		border-bottom: 1px solid var(--border);
+	}
+
+	.site-name {
+		color: var(--text);
+		font-size: 1.2rem;
+		font-weight: 720;
+		letter-spacing: -0.035em;
+		text-decoration: none;
+	}
+
+	.header-actions {
+		display: flex;
+		align-items: center;
+		gap: clamp(0.55rem, 2vw, 0.9rem);
+	}
+
+	ul {
+		display: flex;
+		gap: clamp(0.85rem, 4vw, 1.5rem);
+		padding: 0;
+		margin: 0;
+		list-style: none;
+	}
+
+	nav a {
+		color: var(--muted);
+		font-size: 0.9rem;
+		text-decoration-color: transparent;
+		text-underline-offset: 0.3em;
+	}
+
+	nav a:hover,
+	nav a[aria-current='page'] {
+		color: var(--text);
+		text-decoration-color: var(--border-strong);
+	}
+
+	.theme-toggle {
+		display: grid;
+		width: 2.25rem;
+		height: 2.25rem;
+		padding: 0;
+		border: 1px solid var(--border);
+		border-radius: 50%;
+		background: var(--surface);
+		color: var(--text);
+		cursor: pointer;
+		place-items: center;
+	}
+
+	.theme-toggle:hover {
+		border-color: var(--border-strong);
+	}
+
+	.theme-toggle:focus-visible {
+		outline: 2px solid var(--accent);
+		outline-offset: 3px;
+	}
+
+	.theme-icon {
+		width: 1.1rem;
+		height: 1.1rem;
+		fill: none;
+		stroke: currentColor;
+		stroke-linecap: round;
+		stroke-linejoin: round;
+		stroke-width: 1.8;
+	}
+
+	.icon-sun {
+		display: none;
+	}
+
+	:global(:root[data-theme='dark']) .icon-moon {
+		display: none;
+	}
+
+	:global(:root[data-theme='dark']) .icon-sun {
+		display: block;
+	}
+
+	@media (max-width: 30rem) {
+		.site-header {
+			gap: 0.75rem;
+		}
+
+		ul {
+			gap: 0.65rem;
+		}
+	}
+</style>
+
+<script>
+	const themeToggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+	const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+	const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+
+	const readSavedTheme = () => {
+		try {
+			const savedTheme = localStorage.getItem('theme');
+			return savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : null;
+		} catch {
+			return null;
+		}
+	};
+
+	const applyTheme = (theme: 'light' | 'dark') => {
+		document.documentElement.dataset.theme = theme;
+		themeColor?.setAttribute('content', theme === 'dark' ? '#171816' : '#f7f7f4');
+
+		if (themeToggle) {
+			const nextTheme = theme === 'dark' ? 'light' : 'dark';
+			themeToggle.setAttribute('aria-label', `Switch to ${nextTheme} mode`);
+			themeToggle.setAttribute('title', `Switch to ${nextTheme} mode`);
+		}
+	};
+
+	if (themeToggle) {
+		themeToggle.hidden = false;
+		applyTheme(document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light');
+
+		themeToggle.addEventListener('click', () => {
+			const nextTheme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+			applyTheme(nextTheme);
+			try {
+				localStorage.setItem('theme', nextTheme);
+			} catch {
+				// The selected theme still applies for this page when storage is unavailable.
+			}
+		});
+	}
+
+	systemTheme.addEventListener('change', (event) => {
+		if (!readSavedTheme()) applyTheme(event.matches ? 'dark' : 'light');
+	});
+</script>
