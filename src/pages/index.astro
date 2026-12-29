@@ -12,7 +12,7 @@ const posts = (await getCollection('blog', ({ data }) =>
 	.slice(0, 5);
 ---
 
-<BaseLayout>
+<BaseLayout showFooterDivider={false}>
 	<section class="introduction" aria-labelledby="intro-heading">
 		<h1 id="intro-heading">Hey, I'm Ajmal.</h1>
 		<p>
@@ -24,7 +24,6 @@ const posts = (await getCollection('blog', ({ data }) =>
 		<ul class="social-links" aria-label="Find Ajmal elsewhere">
 			<li><a href={siteConfig.social.github}>GitHub</a></li>
 			<li><a href={siteConfig.social.linkedin}>LinkedIn</a></li>
-			<li><a href={siteConfig.social.reddit}>Reddit</a></li>
 			<li><a href={`mailto:${siteConfig.social.email}`}>Email</a></li>
 		</ul>
 	</section>
@@ -84,7 +83,4 @@ const posts = (await getCollection('blog', ({ data }) =>
 		font-size: 0.9rem;
 	}
 
-	.recent-writing {
-		padding-bottom: 3rem;
-	}
 </style>
