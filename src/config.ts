@@ -13,7 +13,6 @@ export const siteConfig = {
 	social: {
 		github: 'https://github.com/AjmalPonneth',
 		linkedin: 'https://www.linkedin.com/in/ajmal-ponneth-2413671b0/',
-		reddit: 'https://www.reddit.com/user/ajmal-ponneth/',
 		email: 'ponnethajmal@gmail.com',
 	},
 } as const;
