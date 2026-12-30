@@ -45,7 +45,7 @@ I don't have a clear answer yet. But I think the tools we use are changing faste
 
 We often talk about software engineering in terms of technologies, systems, and architectures.
 
-But looking back, some of my most memorable experiences have had very little to do with software itself.
+However, looking back, some of my most memorable experiences have had very little to do with software itself.
 
 They were the conversations, the disagreements, the difficult days, and the ordinary moments in between.
 
